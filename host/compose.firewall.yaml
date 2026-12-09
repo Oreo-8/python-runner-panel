@@ -1,0 +1,4 @@
+services:
+  panel:
+    volumes:
+      - /run/python-runner-firewall:/run/python-runner-firewall:ro

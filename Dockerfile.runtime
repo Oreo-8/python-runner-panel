@@ -1,0 +1,12 @@
+FROM python:3.12-slim-bookworm AS deps
+COPY runtime-entry.py /opt/runtime-entry.py
+COPY examples/cad/requirements.txt /tmp/cad.txt
+COPY build/wheels /wheels
+RUN python -m pip install --no-index --find-links=/wheels --no-cache-dir --target=/opt/cad -r /tmp/cad.txt
+FROM python:3.12-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libxrender1 libxext6 libfontconfig1 libglu1-mesa && rm -rf /var/lib/apt/lists/*
+COPY --from=deps /opt /opt
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENTRYPOINT ["python","/opt/runtime-entry.py"]
+
+

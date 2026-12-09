@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运行台 · Python 服务管理</title>
+  <script>
+    try {
+      if (localStorage.getItem('python-runner.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light'
+      }
+    } catch { /* Use the default dark palette when storage is unavailable. */ }
+  </script>
+</head>
+<body><div id="app"></div><script type="module" src="/src/main.js"></script></body>
+</html>

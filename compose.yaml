@@ -1,0 +1,25 @@
+name: python-runner
+services:
+  panel:
+    image: local/python-runner-panel:1
+    restart: unless-stopped
+    security_opt:
+      - label=disable
+    ports:
+      - "${PANEL_BIND:-0.0.0.0}:${PANEL_PORT:-8088}:8088"
+    environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      DATA_VOLUME: ${DATA_VOLUME:-python_runner_data}
+      CAD_PORT: ${CAD_PORT:-5058}
+      SERVICE_BIND: ${SERVICE_BIND:-0.0.0.0}
+    volumes:
+      - data:/data
+      - ${DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+    secrets:
+      - admin_password
+secrets:
+  admin_password:
+    file: ./admin_password
+volumes:
+  data:
+    name: ${DATA_VOLUME:-python_runner_data}

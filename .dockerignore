@@ -1,0 +1,8 @@
+frontend/node_modules
+release
+dist
+tests
+.git
+**/__pycache__
+.env
+admin_password

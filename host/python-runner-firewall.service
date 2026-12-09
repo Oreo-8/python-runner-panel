@@ -1,0 +1,23 @@
+[Unit]
+Description=Python Runner inbound port allowlists
+After=firewalld.service
+Wants=firewalld.service
+Before=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/lib/python-runner-firewall/firewall.py
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=python-runner-firewall
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+StateDirectory=python-runner-firewall
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+build/
+release/
+node_modules/
+dist/
+__pycache__/
+.env
+admin_password
